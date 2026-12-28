@@ -1,8 +1,14 @@
 {
   "name": "fishbiscuit.plugin-map",
   "title": "Plugin Map",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Explore Fishbiscuit’s live hex map of Pi Roam plugins and ask Pi to browse it with you.",
   "icon": "group",
-  "requires": ["pi.home", "pi.coding", "pi.harness", "pi.sessions", "pi.transcript"]
+  "requires": [
+    "pi.home",
+    "pi.coding",
+    "pi.harness",
+    "pi.sessions",
+    "pi.transcript"
+  ]
 }

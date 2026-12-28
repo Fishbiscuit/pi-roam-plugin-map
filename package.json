@@ -1,11 +1,11 @@
 {
   "name": "fishbiscuit.plugin-map",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "peerDependencies": {
     "@earendil-works/pi-roam": "^1.10.0"
   },
-  "description": "Fishbiscuit’s live hex map of Pi Roam plugins, with search and a native agent sidebar.",
+  "description": "A hex map of Pi Roam plugins, with search and a native agent sidebar.",
   "keywords": [
     "pi-roam",
     "pi-roam-plugin",

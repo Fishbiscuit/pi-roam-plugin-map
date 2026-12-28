@@ -1,17 +1,24 @@
 .page { display: flex; height: 100%; min-height: 0; color: #f3efdf; background: #1f211e; }
 .main { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; overflow: auto; }
-.heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px 10px; }
-.heading h1 { margin: 0; font: 650 clamp(23px, 3vw, 36px)/1.1 Georgia, serif; }
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 18px 10px; }
+.heading h1 {
+  display: flex; align-items: center; gap: .3em; margin: 0;
+  font: 650 clamp(23px, 3vw, 36px)/1.1 Georgia, serif;
+}
+.piMark { flex: none; width: .8em; height: .8em; fill: currentColor; }
 .heading p { margin: 6px 0 0; color: #c0c5b9; font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 18px 12px; }
 .toolbar input { flex: 1; min-width: 135px; }
-.toolbar input, .toolbar select, .toolbar button, .ask, .zoom button, .close, .notice button {
+.toolbar input, .toolbar select, .toolbar button, .ask, .source, .zoom button, .close, .notice button {
   color: #f3efdf; background: #292d29; border: 1px solid #5e665f; border-radius: 6px; padding: 7px 10px;
   font: inherit; font-size: 13px;
 }
 .ask { color: #1d2441; background: #bbc6ff; border-color: #bbc6ff; font-weight: 650; }
 .ask:disabled { opacity: .5; }
 .main a { color: #c6d0ff; font-size: 13px; }
+.source { text-decoration: none; }
+.source:hover { text-decoration: underline; }
 .main button:not(:disabled), .agent button, .hex { cursor: pointer; }
 .content { flex: 1; min-height: 360px; display: flex; overflow: hidden; }
 .canvas { background: #142634; flex: 1; min-width: 0; position: relative; }

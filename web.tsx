@@ -10,6 +10,15 @@ import styles from "./map.module.css";
 
 const messages = mapPlugin.messages({ en: { title: "Plugin Map" } });
 const NO_READ = [] as const;
+const SOURCE_URL = "https://github.com/Fishbiscuit/pi-roam-plugin-map";
+
+function PiMark() {
+  // Monochrome Pi mark from the navigation on https://pi.dev/roam.
+  return <svg className={styles.piMark} viewBox="0 0 560 560" aria-hidden="true" focusable="false">
+    <path d="M420 280H280V140H140V280H280V420H140V560H0V0H420V280Z" />
+    <path d="M560 560H420V280H560V560Z" />
+  </svg>;
+}
 
 function Tile({ onTile }: HomeTileProps) {
   useLayoutEffect(() => {
@@ -61,13 +70,18 @@ function PluginMap({ root, path }: AppProps) {
   return <div className={styles.page}>
     <main className={styles.main}>
       <header className={styles.heading}>
-        <div><h1>The Pi Roam plugin map</h1>
-          {snapshot && <p>{snapshot.catalogue.count.toLocaleString("en")} plugins · {snapshot.cached ? "Last loaded catalogue" : "Live Fishbiscuit catalogue"}</p>}
+        <div>
+          <h1><PiMark /><span>The Pi Roam plugin map</span></h1>
+          {snapshot && <p>{snapshot.catalogue.count.toLocaleString("en")} plugins{snapshot.cached && " · Last loaded catalogue"}</p>}
         </div>
-        <button type="button" className={styles.ask} disabled={!snapshot} onClick={() => {
-          setPrompt(makePrompt(query, current));
-          setSidebar(true);
-        }}>Use with your agent</button>
+        <div className={styles.actions}>
+          <button type="button" className={styles.ask} disabled={!snapshot} onClick={() => {
+            setPrompt(makePrompt(query, current));
+            setSidebar(true);
+          }}>Use with your agent</button>
+          <a className={styles.source} href={SOURCE_URL} target="_blank" rel="noopener noreferrer"
+            aria-label="Plugin GitHub source">GitHub ↗</a>
+        </div>
       </header>
       {!snapshot ? <p className={styles.notice} role="status">
         {error ?? (hold.kind === "failed" ? hold.error : hold.kind === "unavailable"
